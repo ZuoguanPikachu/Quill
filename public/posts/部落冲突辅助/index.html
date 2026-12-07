@@ -74,7 +74,7 @@
 </figure><p>一般情况，二值化先用<code>cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)</code>将图片转为灰度图像，再用<code>cv2.threshold(im, threshould, 255, cv2.THRESH_BINARY)</code>就完成了二值化。</p>
 <p>但是在本例中，将阈值设得比较低，数字以外得区域还会有白点；将阈值设得比较高，数字变得非常残缺。所以设置了一个居中的阈值，然后进行腐蚀后膨胀的操作，消除小的白点。</p>
 <p>结果如下：</p>
-<p><img src="./assets/%E4%BA%8C%E5%80%BC%E5%8C%96%E7%BB%93%E6%9E%9C.png" alt="二值化结果"></p>
+<p><img src="https://zuoguan-piclib-1257172707.cos.ap-guangzhou.myqcloud.com/%E9%83%A8%E8%90%BD%E5%86%B2%E7%AA%81%E8%BE%85%E5%8A%A9/%E4%BA%8C%E5%80%BC%E5%8C%96%E7%BB%93%E6%9E%9C.png" alt="二值化结果"></p>
 <h3>裁剪单个数字</h3>
 <figure class="code-block" data-lang="python">
   <figcaption class="code-header">
@@ -88,7 +88,7 @@
   </div>
 </figure><p>高中时，是自己实现了这一算法的。现在，通过ChatGPT，了解到了cv2.findContours这一函数，是用于在图像中查找轮廓的函数。</p>
 <p>然后就是不断搜鱼、截图，制作用于训练神经网络的数据集，每个数字收集20张左右已经足够了。</p>
-<p><img src="./assets/%E6%95%B0%E5%AD%97.jpg" alt="数字"></p>
+<p><img src="https://zuoguan-piclib-1257172707.cos.ap-guangzhou.myqcloud.com/%E9%83%A8%E8%90%BD%E5%86%B2%E7%AA%81%E8%BE%85%E5%8A%A9/%E6%95%B0%E5%AD%97.jpg" alt="数字"></p>
 <p>（因为resize操作，数字1变形比较严重，不过没关系）</p>
 <h3>神经网络</h3>
 <figure class="code-block" data-lang="python">

@@ -160,8 +160,8 @@
 </figure><p><code>[ebp+0C]</code>是将要改变成的DNA数量，然后赋值给了<code>eax</code>、<code>ecx</code>。<code>[edx+04]</code>和<code>[edx+000001C4]</code>，都是当前的DNA数量（两者的异同没研究明白）。<code>ecx</code>与<code>[edx+04]</code>相减，得到变化值，然后加到<code>[edx+000001C4]</code>上；将<code>eax</code>赋值给<code>[edx+04]</code>。这样就完成了DNA数量的变化。</p>
 <p>找不到DNA数量的基址，那就“曲线救国”，让进化的时候不消耗DNA。在<code>mov ecx,eax</code>处进行注入，比较<code>eax</code>和<code>[edx+04]</code>的大小，如果<code>eax</code>更大，就走正常流程，否则就将<code>eax</code>赋值为<code>[edx+04]</code>，然后走正常流程。这样就能实现DNA数量的只增不减。</p>
 <p>显然，只在原处修改代码是无法实现的，需要新申请一块内存空间，在其中写入相关代码，在注入处跳转至新内存空间，再跳转回来。</p>
-<p><img src="./assets/image-20241230145247717.png" alt="注入代码，跳转至新内存空间"></p>
-<p><img src="./assets/image-20241230150016568.png" alt="新内存空间内的代码"></p>
+<p><img src="https://zuoguan-piclib-1257172707.cos.ap-guangzhou.myqcloud.com/CE%E3%80%81AOB%E6%B3%A8%E5%85%A5%E4%BB%A5%E5%8F%8A%E4%B8%80%E4%BA%9B%E7%A2%8E%E7%A2%8E%E5%BF%B5/image-20241230145247717.png" alt="注入代码，跳转至新内存空间"></p>
+<p><img src="https://zuoguan-piclib-1257172707.cos.ap-guangzhou.myqcloud.com/CE%E3%80%81AOB%E6%B3%A8%E5%85%A5%E4%BB%A5%E5%8F%8A%E4%B8%80%E4%BA%9B%E7%A2%8E%E7%A2%8E%E5%BF%B5/image-20241230150016568.png" alt="新内存空间内的代码"></p>
 <p>C#实现：</p>
 <ol>
 <li>
