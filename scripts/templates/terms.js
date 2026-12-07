@@ -38,7 +38,12 @@ export function renderCategoriesOverview(groups) {
     })
     .join('');
   const hero = SITE.banner
-    ? { title: '分类', subtitle: `共 ${groups.length} 个分类` }
+    ? {
+        variant: 'page',
+        eyebrow: 'Categories',
+        title: '分类',
+        meta: [`共 ${groups.length} 个分类`],
+      }
     : null;
   const body = `
 <section class="term-page">
@@ -82,7 +87,12 @@ export function renderTagsOverview(groups) {
     })
     .join('');
   const hero = SITE.banner
-    ? { title: '标签', subtitle: `共 ${groups.length} 个标签` }
+    ? {
+        variant: 'page',
+        eyebrow: 'Tags',
+        title: '标签',
+        meta: [`共 ${groups.length} 个标签`],
+      }
     : null;
   const body = `
 <section class="term-page">
@@ -103,8 +113,10 @@ export function renderTermPage(kind, name, posts, page = 1) {
   const pg = paginate(posts, page);
   const hero = SITE.banner
     ? {
+        variant: 'page',
+        eyebrow: kind === 'categories' ? 'Category' : 'Tag',
         title: pageTitle,
-        subtitle: `${name} 下共 ${posts.length} 篇文章`,
+        meta: [`共 ${posts.length} 篇文章`],
       }
     : null;
   return renderPostList(

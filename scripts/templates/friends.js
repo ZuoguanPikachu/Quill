@@ -4,10 +4,14 @@ import { layout, escapeHtml, SITE } from './layout.js';
 export function renderFriends(friends) {
   const hero = SITE.banner
     ? {
+        variant: 'page',
+        eyebrow: 'Friends',
         title: '友链',
-        subtitle: friends.length
-          ? `共 ${friends.length} 个友链`
-          : '还没有友链，编辑 source/_data/friends.yml 添加',
+        meta: [
+          friends.length
+            ? `共 ${friends.length} 个友链`
+            : '还没有友链，编辑 source/_data/friends.yml 添加',
+        ],
       }
     : null;
   if (friends.length === 0) {

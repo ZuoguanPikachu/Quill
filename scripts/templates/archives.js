@@ -32,7 +32,12 @@ export function renderArchives(posts) {
     .join('');
 
   const hero = SITE.banner
-    ? { title: '归档', subtitle: `共 ${posts.length} 篇文章` }
+    ? {
+        variant: 'page',
+        eyebrow: 'Archive',
+        title: '归档',
+        meta: [`共 ${posts.length} 篇文章`],
+      }
     : null;
   const body = `
 <section class="archives">

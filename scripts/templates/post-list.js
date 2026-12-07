@@ -66,9 +66,17 @@ ${list}
 
 export function renderIndex(posts, page = 1) {
   const pg = paginate(posts, page);
-  const listOpts = { hero: SITE.banner ? {} : null };
+  const latest = posts[0];
+  const listOpts = { hero: null };
   if (SITE.banner) {
-    listOpts.mainClass = 'main-translucent'; // 首页所有分页：内容列更透明，透出固定背景图
+    listOpts.hero = {
+      variant: 'home',
+      eyebrow: 'Journal',
+      meta: [
+        `${posts.length} 篇文章`,
+        latest ? `更新于 ${latest.dateText.replace(/-/g, '.')}` : '',
+      ].filter(Boolean),
+    };
   }
   return renderPostList(
     pg.items,

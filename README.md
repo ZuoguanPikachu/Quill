@@ -18,9 +18,9 @@ scripts/
     new.js             # 创建新文章
     serve.js           # 本地预览服务器（零依赖）
     style.css          # 全站样式源文件，构建时输出到 public/style.css
-    main.js            # 全站脚本：复制按钮 / 移动端菜单 / 顶栏收缩 / banner 视差
+    main.js            # 全站脚本：复制按钮 / 移动端菜单 / 顶栏滚动状态 / 当前栏目高亮 / 移动端封面视差（0.35、±100px）
     templates/         # 页面渲染模板（JS 模板字符串）
-        layout.js      # 站点信息 / 导航 / Hero 横幅 / HTML 外壳 / 转义
+        layout.js      # 站点信息 / 导航 / Hero 封面 / HTML 外壳 / 转义
         post.js        # 单篇文章页
         post-list.js   # 文章卡片列表（首页 / 分类 / 标签 共用）
         archives.js    # 归档页（按年份分组）
@@ -76,9 +76,21 @@ banner: https://.../banner.jpg    # 站点 Hero 横幅背景图（可选）
 github: https://github.com/you    # GitHub 主页地址（可选，填写后导航栏末尾显示图标链接）
 ```
 
-- `subtitle` 展示在导航栏与首页横幅中
-- `banner` 填图后各页导航栏下方显示大图横幅（桌面端为整页固定背景 + 视差，移动端为随页面滚动并带视差的横幅）；文章页横幅自动用文章自己的 `index_img`；留空则所有页面不显示横幅
+- `subtitle` 展示在桌面端导航栏与首页 Hero 封面中
+- `banner` 填图后各页顶部显示整幅 Hero 封面：标题、副标题（文章页为日期 / 分类 / 阅读时长 / 标签）叠在封面左下角；导航在封面上透明、滚动后收成毛玻璃横条。宽屏桌面（≥1200px）整页使用同一张封面图做固定背景，正文以半透明纸面浮在图上；窄屏/平板回退为纸面正文 + hero 视差；移动端在 hero 内做位移式视差；减弱动态效果时自动关闭。文章页封面自动用文章自己的 `index_img`；留空则所有页面不显示封面，顶栏保持实底
 - `github` 填写后在导航栏末尾追加一个 GitHub 图标链接（新标签页打开），移动端同样出现在汉堡菜单中；留空则不显示
+
+## 字体（Maple Mono NF CN）
+
+全站正文与标题使用 **Maple Mono NF CN**（SIL OFL 1.1），从 ZeoSeven 的拆分 CSS 加载：
+
+- `442/main/result.css`（400 Regular）+ `442/bold/result.css`（700 Bold）。只引 main 的话，粗体会是浏览器合成的假粗体，所以两个都要引；标题字重统一用 700。
+- 两个 `<link>` 放在 `layout.js` 的 `<head>` 中（比 `@import` 能更早并行下载）。你贴的 `@import` 也可以直接放在 `style.css` 第一行使用，效果相同，但必须放在所有规则之前。
+- 字体 CSS 会用 `local()` 优先匹配本机已安装的同名字体，再加载按 Unicode 范围拆分的 woff2；`font-display: swap`，首屏先用系统字体兜底。
+- 注意 ZeoSeven 对 `127.0.0.1` 和局域网 IP 的 Referer 会返回 `204`（不返回 CSS），所以：
+  - 本机预览用 `http://localhost:8080/` 而不是 `http://127.0.0.1:8080/`；或者本机已安装该字体（此时即使 CSS 204，`font-family` 也能命中本地字体）。
+  - 手机通过局域网 IP 预览时拿不到 webfont；正式公网域名正常。不想依赖第三方 CDN 时可下载字体自托管/做子集。
+- 代码块、行内代码、行号列也使用同一字体；正文回退栈仍是系统无衬线，字体加载失败不会影响可读性。
 
 ## 友链格式（source/_data/friends.yml）
 
